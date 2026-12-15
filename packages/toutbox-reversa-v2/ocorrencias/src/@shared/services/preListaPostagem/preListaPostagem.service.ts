@@ -20,10 +20,7 @@ export class PreListaPostagemService {
   }
 
   async getTrackingNumber(orderId: string) {
-    console.log({ orderId });
     let data = await this.plpRepository.getTrackingNumber(orderId);
-
-    console.log(data);
 
     if (!data) {
       const response = await this.httpService.get<ITrackingNumberResponse>(
@@ -34,7 +31,6 @@ export class PreListaPostagemService {
           },
         }
       );
-      console.log({ response });
       data = response.error ? null : response.data;
     }
 

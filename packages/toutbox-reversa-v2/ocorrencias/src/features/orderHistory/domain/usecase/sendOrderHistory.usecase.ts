@@ -50,16 +50,13 @@ export class SendOrderHistoryUsecase {
     const occurrences =
       await this.orderHistoryRepository.listLatestOrdersHistories();
 
-      console.log({ occurrences });
     let counter = 0;
     for (const occurrence of occurrences) {
       counter++;
       console.log(`Enviando ocorrência ${counter} de ${occurrences.length}`);
 
-      const regex = new RegExp("^[A-Za-z]");
-      this.operation = occurrence.numero_ba?.match(regex)
-        ? "VIVO B2B"
-        : "VIVO B2C";
+      this.operation =
+        occurrence.sigla === "VIVO B2B" ? "VIVO B2B" : "VIVO B2C";
       this.setToutboxService(this.operation);
 
       if (!this.toutboxService) {
