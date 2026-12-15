@@ -36,9 +36,7 @@ export class DeclineOrderUsecase {
       console.log(`Enviando decline ${counter} de ${declinedOrders.length}`);
 
       // RF-02: Determinar operação (B2B / B2C)
-      const identifier = order.numeroPedido || order.codigoUnico;
-      const regex = new RegExp("^[A-Za-z]");
-      this.operation = identifier?.match(regex) ? "VIVO B2B" : "VIVO B2C";
+      this.operation = order.tipoOperacao === "b2b" ? "VIVO B2B" : "VIVO B2C";
       this.setToutboxService(this.operation);
 
       if (!this.toutboxService) {

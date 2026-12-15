@@ -7,6 +7,7 @@
     "build": "rimraf lib && esbuild src/index.ts --bundle --format=esm --platform=node --target=node18 --packages=external --outfile=lib/index.js && rimraf node_modules && yarn install --production",
     "start": "node lib/index.js",
     "dev": "tsx --watch src/index.ts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "deploy": "doctl serverless deploy . --env .env"
   },
   "keywords": [],

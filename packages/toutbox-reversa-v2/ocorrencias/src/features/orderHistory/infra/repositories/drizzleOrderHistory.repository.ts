@@ -106,12 +106,6 @@ export class DrizzleOrderHistoryRepository implements IOrderHistoryRepository {
             inArray(schemas.operationsSchema._uid, [
               "630fd72b864eb4979c74",
               "6893a710319046d1dd25",
-            ]),
-            inArray(schemas.orderHistorySchema.numero_ba, [
-              'RET13_418587_21606182_CN',
-              'RET13_415907 _21608450 _CN',
-              'RET13_415908 _21597172 _CN',
-              'RET13_418466_21658230_CN',
             ])
           )
         )
